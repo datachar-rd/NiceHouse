@@ -1,0 +1,25 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield badge with verification checkmark -->
+
+  <!-- Badge background circle -->
+  <circle cx="24" cy="24" r="23" fill="#10B981"/>
+
+  <!-- Inner shield shape -->
+  <path d="M 24 8 L 32 12 L 32 22 Q 32 30, 24 36 Q 16 30, 16 22 L 16 12 Z"
+        fill="#FFFFFF"
+        opacity="0.95"/>
+
+  <!-- Checkmark -->
+  <path d="M 20 23 L 23 26.5 L 29 19"
+        fill="none"
+        stroke="#10B981"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Shine effect -->
+  <ellipse cx="19" cy="16" rx="4" ry="6" fill="#FFFFFF" opacity="0.3" transform="rotate(-20 19 16)"/>
+
+  <!-- Border circle -->
+  <circle cx="24" cy="24" r="23" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.2"/>
+</svg>

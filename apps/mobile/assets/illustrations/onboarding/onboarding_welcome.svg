@@ -1,0 +1,97 @@
+<svg width="375" height="375" viewBox="0 0 375 375" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky background -->
+  <rect width="375" height="375" fill="url(#sky-gradient)"/>
+
+  <!-- Sun -->
+  <circle cx="300" cy="80" r="35" fill="#FCD34D" opacity="0.9">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Sun rays -->
+  <g opacity="0.6">
+    <line x1="300" y1="40" x2="300" y2="25" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="335" y1="80" x2="350" y2="80" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="322" y1="58" x2="332" y2="48" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/>
+    <line x1="322" y1="102" x2="332" y2="112" stroke="#FCD34D" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Palm tree left -->
+  <g transform="translate(60, 200)">
+    <!-- Trunk -->
+    <path d="M 0 100 Q -5 60, 0 20 Q 5 60, 0 100" fill="#92400E" stroke="#78350F" stroke-width="2"/>
+
+    <!-- Leaves -->
+    <path d="M 0 20 Q -30 0, -40 -10 Q -25 5, 0 20" fill="#059669" opacity="0.9"/>
+    <path d="M 0 20 Q 30 0, 40 -10 Q 25 5, 0 20" fill="#10B981" opacity="0.9"/>
+    <path d="M 0 20 Q -15 -15, -10 -30 Q -5 -10, 0 20" fill="#047857" opacity="0.9"/>
+    <path d="M 0 20 Q 15 -15, 10 -30 Q 5 -10, 0 20" fill="#059669" opacity="0.9"/>
+  </g>
+
+  <!-- Palm tree right -->
+  <g transform="translate(315, 220)">
+    <!-- Trunk -->
+    <path d="M 0 80 Q 5 50, 0 15 Q -5 50, 0 80" fill="#92400E" stroke="#78350F" stroke-width="2"/>
+
+    <!-- Leaves -->
+    <path d="M 0 15 Q -25 -5, -35 -15 Q -20 0, 0 15" fill="#059669" opacity="0.9"/>
+    <path d="M 0 15 Q 25 -5, 35 -15 Q 20 0, 0 15" fill="#10B981" opacity="0.9"/>
+    <path d="M 0 15 Q -10 -20, -5 -35 Q 0 -15, 0 15" fill="#047857" opacity="0.9"/>
+    <path d="M 0 15 Q 10 -20, 5 -35 Q 0 -15, 0 15" fill="#059669" opacity="0.9"/>
+  </g>
+
+  <!-- House - Isometric 3D style -->
+  <g transform="translate(187.5, 180)">
+    <!-- Left wall -->
+    <path d="M -60 0 L -60 -80 L 0 -110 L 0 -30 Z" fill="#17B8A6" stroke="#0D9488" stroke-width="2"/>
+
+    <!-- Right wall -->
+    <path d="M 0 -30 L 0 -110 L 60 -80 L 60 0 Z" fill="#14B8A6" stroke="#0D9488" stroke-width="2"/>
+
+    <!-- Front wall -->
+    <path d="M -60 0 L 0 -30 L 60 0 L 0 30 Z" fill="#2DD4BF" stroke="#14B8A6" stroke-width="2"/>
+
+    <!-- Roof left -->
+    <path d="M -60 -80 L 0 -110 L 0 -140 L -70 -110 Z" fill="#DC2626" stroke="#B91C1C" stroke-width="2"/>
+
+    <!-- Roof right -->
+    <path d="M 0 -110 L 60 -80 L 70 -110 L 0 -140 Z" fill="#EF4444" stroke="#DC2626" stroke-width="2"/>
+
+    <!-- Door -->
+    <rect x="-15" y="-10" width="30" height="40" rx="2" fill="#78350F" stroke="#451A03" stroke-width="1.5"/>
+    <circle cx="-5" cy="10" r="2" fill="#FCD34D"/>
+
+    <!-- Window left -->
+    <rect x="-45" y="-50" width="20" height="20" rx="2" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" opacity="0.8"/>
+    <line x1="-35" y1="-50" x2="-35" y2="-30" stroke="#0D9488" stroke-width="1.5"/>
+    <line x1="-45" y1="-40" x2="-25" y2="-40" stroke="#0D9488" stroke-width="1.5"/>
+
+    <!-- Window right -->
+    <rect x="25" y="-60" width="20" height="20" rx="2" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" opacity="0.8"/>
+    <line x1="35" y1="-60" x2="35" y2="-40" stroke="#0D9488" stroke-width="1.5"/>
+    <line x1="25" y1="-50" x2="45" y2="-50" stroke="#0D9488" stroke-width="1.5"/>
+  </g>
+
+  <!-- Ground/grass -->
+  <ellipse cx="187.5" cy="230" rx="120" ry="20" fill="#10B981" opacity="0.3"/>
+
+  <!-- Floating hearts/sparkles animation -->
+  <g opacity="0.6">
+    <circle cx="100" cy="150" r="3" fill="#DC2626">
+      <animate attributeName="cy" values="150;130;150" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="270" cy="140" r="2.5" fill="#FCD34D">
+      <animate attributeName="cy" values="140;125;140" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M 140 120 L 142 118 L 140 116 L 138 118 Z" fill="#17B8A6">
+      <animate attributeName="transform" attributeType="XML" type="translate" values="0 0; 0 -10; 0 0" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="sky-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7DD3FC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BAE6FD;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

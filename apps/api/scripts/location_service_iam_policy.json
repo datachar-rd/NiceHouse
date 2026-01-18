@@ -1,0 +1,78 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "LocationServiceMapAccess",
+            "Effect": "Allow",
+            "Action": [
+                "geo:CreateMap",
+                "geo:DeleteMap",
+                "geo:DescribeMap",
+                "geo:ListMaps",
+                "geo:GetMapTile",
+                "geo:GetMapSprites",
+                "geo:GetMapGlyphs",
+                "geo:GetMapStyleDescriptor"
+            ],
+            "Resource": [
+                "arn:aws:geo:*:*:map/nicehouse-*"
+            ]
+        },
+        {
+            "Sid": "LocationServicePlaceIndexAccess",
+            "Effect": "Allow",
+            "Action": [
+                "geo:CreatePlaceIndex",
+                "geo:DeletePlaceIndex",
+                "geo:DescribePlaceIndex",
+                "geo:ListPlaceIndexes",
+                "geo:SearchPlaceIndexForText",
+                "geo:SearchPlaceIndexForPosition",
+                "geo:GetPlace"
+            ],
+            "Resource": [
+                "arn:aws:geo:*:*:place-index/nicehouse-*"
+            ]
+        },
+        {
+            "Sid": "LocationServiceRouteCalculatorAccess",
+            "Effect": "Allow",
+            "Action": [
+                "geo:CreateRouteCalculator",
+                "geo:DeleteRouteCalculator",
+                "geo:DescribeRouteCalculator",
+                "geo:ListRouteCalculators",
+                "geo:CalculateRoute",
+                "geo:CalculateRouteMatrix"
+            ],
+            "Resource": [
+                "arn:aws:geo:*:*:route-calculator/nicehouse-*"
+            ]
+        },
+        {
+            "Sid": "LocationServiceListAccess",
+            "Effect": "Allow",
+            "Action": [
+                "geo:ListMaps",
+                "geo:ListPlaceIndexes",
+                "geo:ListRouteCalculators",
+                "geo:ListTagsForResource"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "LocationServiceTaggingAccess",
+            "Effect": "Allow",
+            "Action": [
+                "geo:TagResource",
+                "geo:UntagResource",
+                "geo:ListTagsForResource"
+            ],
+            "Resource": [
+                "arn:aws:geo:*:*:map/nicehouse-*",
+                "arn:aws:geo:*:*:place-index/nicehouse-*",
+                "arn:aws:geo:*:*:route-calculator/nicehouse-*"
+            ]
+        }
+    ]
+}

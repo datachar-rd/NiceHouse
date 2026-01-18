@@ -1,0 +1,36 @@
+<svg width="400" height="800" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo Nocturno Profundo -->
+  <rect width="400" height="800" fill="#0A0F14"/>
+  
+  <!-- Gradiente de Resplandor Turquesa en el horizonte -->
+  <circle cx="200" cy="800" r="300" fill="url(#paint0_radial)" fill-opacity="0.2"/>
+  
+  <!-- Capa de Edificios Lejanos (Silueta Oscura) -->
+  <path d="M0 800V720L30 700L60 730L100 680L140 710L180 650L220 700L260 670L300 720L340 690L370 710L400 680V800H0Z" fill="#12181F"/>
+  
+  <!-- Capa de Edificios Medios con Ventanas -->
+  <path d="M0 800V750L40 730L80 760L130 710L190 740L250 690L310 730L360 710L400 740V800H0Z" fill="#1A222C"/>
+  
+  <!-- Ventanas de Neón Turquesa (Highlights) -->
+  <rect x="45" y="745" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.8"/>
+  <rect x="45" y="752" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.4"/>
+  <rect x="135" y="725" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.7"/>
+  <rect x="135" y="732" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.3"/>
+  <rect x="135" y="739" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.5"/>
+  <rect x="195" y="750" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.9"/>
+  <rect x="255" y="705" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.6"/>
+  <rect x="255" y="712" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.4"/>
+  <rect x="255" y="719" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.8"/>
+  <rect x="315" y="740" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.5"/>
+  <rect x="365" y="725" width="3" height="3" rx="0.5" fill="#45E9CD" fill-opacity="0.7"/>
+  
+  <!-- Línea de Horizonte Turquesa sutil -->
+  <path d="M0 800H400" stroke="#45E9CD" stroke-opacity="0.1" stroke-width="2"/>
+
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 800) rotate(90) scale(300)">
+      <stop stop-color="#45E9CD"/>
+      <stop offset="1" stop-color="#45E9CD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

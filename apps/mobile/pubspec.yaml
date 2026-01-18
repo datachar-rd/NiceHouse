@@ -1,0 +1,126 @@
+name: nicehouse_mobile
+description: "NiceHouse RD - Real Estate Platform Mobile App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  riverpod: ^2.6.1
+  flutter_riverpod: ^2.6.1
+  provider: ^6.1.2
+  equatable: ^2.0.5
+  collection: ^1.18.0
+  
+  # Networking & API
+  dio: ^5.7.0
+  retrofit: ^4.4.1
+  json_annotation: ^4.9.0
+  socket_io_client: ^3.1.3
+  
+  # UI & Design
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.4.1
+  image_picker: ^1.2.0
+  flutter_svg: ^2.0.12
+  lottie: ^3.2.1
+  file_picker: ^10.3.8
+
+  # Video Player
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+  
+  # Maps & Location
+  flutter_map: ^8.2.2
+  latlong2: ^0.9.1
+  geolocator: ^14.0.1
+  permission_handler: ^12.0.1
+
+  # Local Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.3.3
+  path_provider: ^2.1.5
+  
+  # Navigation
+  go_router: ^17.0.1
+  
+  # Utils
+  intl: ^0.20.1
+  url_launcher: ^6.3.1
+  share_plus: ^12.0.1
+  device_info_plus: ^12.3.0
+  package_info_plus: ^9.0.0
+  flutter_localizations:
+    sdk: flutter
+  
+  # Firebase (for push notifications)
+  firebase_core: ^4.3.0
+  firebase_messaging: ^16.1.0
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1
+  
+  # Biometrics
+  local_auth: ^3.0.0
+
+  # Charts
+  fl_chart: ^0.69.0
+
+  # Authentication
+  google_sign_in: ^6.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  
+  # Code Generation
+  build_runner: ^2.4.13
+  json_serializable: ^6.8.0
+  retrofit_generator: ^8.2.1
+  hive_generator: ^2.0.1
+  
+  # Testing
+  mocktail: ^1.0.4
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/data/
+    - assets/illustrations/onboarding/
+    - assets/illustrations/empty_states/
+    - assets/illustrations/placeholders/
+
+#  fonts:
+#    - family: Inter
+#      fonts:
+#        - asset: assets/fonts/Inter-Regular.ttf
+#        - asset: assets/fonts/Inter-Medium.ttf
+#          weight: 500
+#        - asset: assets/fonts/Inter-SemiBold.ttf
+#          weight: 600
+#        - asset: assets/fonts/Inter-Bold.ttf
+#          weight: 700
+
+# App icon configuration
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/nh-logo-1024.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/nh-logo-1024.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true

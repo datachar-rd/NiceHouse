@@ -1,0 +1,74 @@
+{
+  "name": "nicehouse-rd",
+  "version": "1.0.0",
+  "description": "NiceHouse RD - Real Estate Platform for Dominican Republic",
+  "private": true,
+  "packageManager": "pnpm@9.15.2",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "./scripts/setup.sh",
+    "dev": "./scripts/dev.sh",
+    "dev:api": "./scripts/dev-api.sh",
+    "dev:web": "./scripts/dev-web.sh",
+    "dev:mobile": "./scripts/dev-mobile.sh",
+    "docker:up": "./scripts/docker-compose-up.sh",
+    "docker:down": "./scripts/docker-compose-down.sh",
+    "test": "./scripts/test.sh",
+    "test:api": "./scripts/test-api.sh",
+    "test:web": "./scripts/test-web.sh",
+    "test:mobile": "./scripts/test-mobile.sh",
+    "test:e2e": "./scripts/test-e2e.sh",
+    "build": "./scripts/build.sh",
+    "build:api": "./scripts/build-api.sh",
+    "build:web": "./scripts/build-web.sh",
+    "build:mobile": "./scripts/build-mobile.sh",
+    "lint": "./scripts/lint.sh",
+    "format": "./scripts/format.sh",
+    "typecheck": "./scripts/typecheck.sh",
+    "audit": "./scripts/audit.sh",
+    "analyze": "./scripts/analyze.sh",
+    "db:reset": "./scripts/db-reset.sh",
+    "db:migrate": "./scripts/db-migrate.sh",
+    "db:rollback": "./scripts/db-rollback.sh",
+    "db:seed": "./scripts/db-seed.sh",
+    "db:backup": "./scripts/db-backup.sh",
+    "db:restore": "./scripts/db-restore.sh",
+    "deploy:staging": "./scripts/deploy-staging.sh",
+    "deploy:prod": "./scripts/deploy-prod.sh",
+    "install-deps": "./scripts/install-deps.sh",
+    "task:init-backend": "bash scripts/init-backend.sh",
+    "setup-db": "./scripts/setup-db.sh",
+    "setup-aws": "./scripts/setup-aws.sh",
+    "setup-mobile": "./scripts/setup-mobile.sh",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^2.0.76"
+  }
+}

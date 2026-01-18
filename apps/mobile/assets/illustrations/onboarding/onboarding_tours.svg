@@ -1,0 +1,158 @@
+<svg width="375" height="375" viewBox="0 0 375 375" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <rect width="375" height="375" fill="url(#vr-background)"/>
+
+  <!-- Person silhouette -->
+  <g transform="translate(187.5, 200)">
+    <!-- Head -->
+    <ellipse cx="0" cy="-40" rx="25" ry="28" fill="#0F172A" opacity="0.8"/>
+
+    <!-- VR Headset -->
+    <g>
+      <!-- Headset band -->
+      <path d="M -35 -45 Q -30 -55, -20 -58 L 20 -58 Q 30 -55, 35 -45"
+            fill="none"
+            stroke="#17B8A6"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+      <!-- Main headset body -->
+      <rect x="-32" y="-50" width="64" height="28" rx="14" fill="#17B8A6" stroke="#0D9488" stroke-width="2"/>
+
+      <!-- Lenses -->
+      <circle cx="-12" cy="-36" r="10" fill="#1E293B" stroke="#0D9488" stroke-width="1.5"/>
+      <circle cx="12" cy="-36" r="10" fill="#1E293B" stroke="#0D9488" stroke-width="1.5"/>
+
+      <!-- Lens reflections -->
+      <circle cx="-15" cy="-39" r="3" fill="#45E9CD" opacity="0.8"/>
+      <circle cx="9" cy="-39" r="3" fill="#45E9CD" opacity="0.8"/>
+
+      <!-- LED indicators -->
+      <circle cx="-28" cy="-36" r="2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="28" cy="-36" r="2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Strap adjustment -->
+      <rect x="-38" y="-42" width="6" height="12" rx="3" fill="#14B8A6"/>
+      <rect x="32" y="-42" width="6" height="12" rx="3" fill="#14B8A6"/>
+    </g>
+
+    <!-- Neck -->
+    <rect x="-8" y="-12" width="16" height="18" fill="#1E293B" opacity="0.7"/>
+
+    <!-- Body/torso -->
+    <path d="M -35 6 L -35 60 Q -35 70, -25 70 L 25 70 Q 35 70, 35 60 L 35 6 Q 30 0, 20 0 L -20 0 Q -30 0, -35 6 Z"
+          fill="#475569"
+          stroke="#334155"
+          stroke-width="2"/>
+
+    <!-- Arms -->
+    <path d="M -35 15 Q -50 20, -55 35 L -60 50 Q -58 52, -55 50 L -45 30 Q -40 20, -35 25"
+          fill="#475569"
+          stroke="#334155"
+          stroke-width="2"/>
+    <path d="M 35 15 Q 50 20, 55 35 L 60 50 Q 58 52, 55 50 L 45 30 Q 40 20, 35 25"
+          fill="#475569"
+          stroke="#334155"
+          stroke-width="2"/>
+
+    <!-- Hands pointing at virtual elements -->
+    <ellipse cx="-58" cy="48" rx="8" ry="6" fill="#1E293B" opacity="0.8"/>
+    <ellipse cx="58" cy="48" rx="8" ry="6" fill="#1E293B" opacity="0.8"/>
+  </g>
+
+  <!-- Virtual house projection in front of person -->
+  <g transform="translate(187.5, 120)" opacity="0.85">
+    <!-- Holographic effect outer glow -->
+    <rect x="-55" y="-45" width="110" height="90" rx="5" fill="none" stroke="#45E9CD" stroke-width="2" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Virtual house -->
+    <g>
+      <!-- House body -->
+      <rect x="-35" y="0" width="70" height="50" fill="#17B8A6" opacity="0.7" stroke="#45E9CD" stroke-width="2"/>
+
+      <!-- Roof -->
+      <path d="M -45 0 L 0 -35 L 45 0 Z" fill="#DC2626" opacity="0.7" stroke="#45E9CD" stroke-width="2"/>
+
+      <!-- Door -->
+      <rect x="-10" y="20" width="20" height="30" fill="#1E293B" opacity="0.6" stroke="#45E9CD" stroke-width="1"/>
+
+      <!-- Windows -->
+      <rect x="-28" y="15" width="12" height="12" fill="#FCD34D" opacity="0.5" stroke="#45E9CD" stroke-width="1"/>
+      <rect x="16" y="15" width="12" height="12" fill="#FCD34D" opacity="0.5" stroke="#45E9CD" stroke-width="1"/>
+
+      <!-- Window panes -->
+      <line x1="-22" y1="15" x2="-22" y2="27" stroke="#45E9CD" stroke-width="0.5"/>
+      <line x1="-28" y1="21" x2="-16" y2="21" stroke="#45E9CD" stroke-width="0.5"/>
+      <line x1="22" y1="15" x2="22" y2="27" stroke="#45E9CD" stroke-width="0.5"/>
+      <line x1="16" y1="21" x2="28" y2="21" stroke="#45E9CD" stroke-width="0.5"/>
+
+      <!-- Holographic scan lines -->
+      <line x1="-35" y1="10" x2="35" y2="10" stroke="#45E9CD" stroke-width="0.5" opacity="0.4">
+        <animate attributeName="y1" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+      </line>
+    </g>
+  </g>
+
+  <!-- Floating UI elements around house -->
+  <g opacity="0.8">
+    <!-- Info bubble left -->
+    <g transform="translate(90, 100)">
+      <rect x="0" y="0" width="45" height="30" rx="5" fill="#FFFFFF" stroke="#45E9CD" stroke-width="1.5"/>
+      <text x="22.5" y="12" font-family="Arial, sans-serif" font-size="8" fill="#17B8A6" text-anchor="middle">3 BD</text>
+      <text x="22.5" y="22" font-family="Arial, sans-serif" font-size="7" fill="#64748B" text-anchor="middle">2 BA</text>
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Price tag right -->
+    <g transform="translate(240, 105)">
+      <rect x="0" y="0" width="55" height="25" rx="5" fill="#FFFFFF" stroke="#45E9CD" stroke-width="1.5"/>
+      <text x="27.5" y="17" font-family="Arial, sans-serif" font-size="10" fill="#DC2626" text-anchor="middle" font-weight="bold">$250K</text>
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Location pin bottom -->
+    <g transform="translate(187.5, 190)">
+      <circle cx="0" cy="0" r="12" fill="#DC2626" stroke="#FFFFFF" stroke-width="2">
+        <animate attributeName="r" values="12;14;12" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <!-- Tech particles/dots floating around -->
+  <g opacity="0.5">
+    <circle cx="120" cy="180" r="2" fill="#45E9CD">
+      <animate attributeName="cy" values="180;170;180" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="255" cy="200" r="2" fill="#17B8A6">
+      <animate attributeName="cy" values="200;190;200" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="250" r="1.5" fill="#45E9CD">
+      <animate attributeName="cy" values="250;240;250" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="225" cy="260" r="1.5" fill="#17B8A6">
+      <animate attributeName="cy" values="260;250;260" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Connection lines -->
+  <g opacity="0.3">
+    <line x1="187.5" y1="120" x2="120" y2="115" stroke="#45E9CD" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="187.5" y1="120" x2="265" y2="117" stroke="#45E9CD" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="vr-background" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E293B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

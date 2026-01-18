@@ -1,0 +1,904 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neo-Caribe - Light Mode */
+    --background: 210 40% 98%; /* Cool white */
+    --foreground: 180 40% 10%; /* Dark Teal Black */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 180 40% 10%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 40% 10%;
+    
+    --primary: 171 77% 40%; /* Teal 500 equivalent approx */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 32 95% 95%; /* Pale Orange for background accents */
+    --secondary-foreground: 24 90% 50%; /* Deep Orange */
+    
+    --muted: 180 20% 96%;
+    --muted-foreground: 180 15% 50%;
+    
+    --accent: 180 30% 96%;
+    --accent-foreground: 171 77% 40%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 180 10% 90%;
+    --input: 180 10% 90%;
+    --ring: 171 77% 40%;
+    
+    --radius: 1rem; /* Rounded modern look */
+
+    /* Chart colors - Vibrant */
+    --chart-1: 171 77% 40%; /* Teal */
+    --chart-2: 199 89% 48%; /* Sky */
+    --chart-3: 24 95% 53%;  /* Orange */
+    --chart-4: 329 85% 60%; /* Pink */
+    --chart-5: 47 95% 57%;  /* Yellow */
+
+    /* Shadow system - Color tinted */
+    --shadow-brand1: rgba(20, 184, 166, 0.15);
+    --shadow-brand2: rgba(20, 184, 166, 0.25);
+    --shadow-brand3: rgba(69, 233, 205, 0.4);
+  }
+
+  .dark {
+    /* Neo-Caribe - Dark Mode */
+    --background: 180 40% 4%; /* Deep Teal Black */
+    --foreground: 180 20% 96%;
+    
+    --card: 180 35% 6%; /* Slightly lighter deep teal */
+    --card-foreground: 180 20% 96%;
+    
+    --popover: 180 35% 6%;
+    --popover-foreground: 180 20% 96%;
+    
+    --primary: 168 76% 59%; /* Neon Turquoise #45E9CD */
+    --primary-foreground: 180 40% 5%;
+    
+    --secondary: 180 30% 10%;
+    --secondary-foreground: 168 76% 59%;
+    
+    --muted: 180 30% 10%;
+    --muted-foreground: 180 20% 60%;
+    
+    --accent: 180 30% 12%;
+    --accent-foreground: 168 76% 59%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 180 25% 12%;
+    --input: 180 25% 12%;
+    --ring: 168 76% 59%;
+    
+    /* Shadow system - dark mode */
+    --shadow-brand1: rgba(69, 233, 205, 0.1);
+    --shadow-brand2: rgba(69, 233, 205, 0.2);
+    --shadow-brand3: rgba(69, 233, 205, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-weight: 400;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Dominican Earth-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(89, 91, 91, 0.5);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(89, 91, 91, 0.8);
+  }
+
+  /* Remove default focus styles and add custom ones */
+  *:focus {
+    @apply outline-none;
+  }
+
+  *:focus-visible {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Custom selection colors - Dominican Earth */
+  ::selection {
+    background: rgba(0, 171, 228, 0.25);
+    color: inherit;
+  }
+
+  /* Typography - Luxury Dominican Real Estate Style */
+  /* Fraunces (serif) for display/headings, DM Sans for body */
+  h1, h2, h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-[1.1];
+    text-wrap: balance;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl leading-[1.15];
+    text-wrap: balance;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl leading-[1.2];
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    @apply text-xl md:text-2xl leading-[1.25];
+    text-wrap: balance;
+  }
+
+  h5 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    @apply text-lg md:text-xl leading-[1.3];
+    text-wrap: balance;
+  }
+
+  h6 {
+    font-family: var(--font-dm-sans), sans-serif;
+    @apply text-base font-semibold leading-[1.4];
+    text-wrap: balance;
+  }
+
+  p {
+    @apply text-base leading-[1.6] tracking-[0.01em];
+    text-wrap: pretty;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Links with Dominican Earth hover effect */
+  a:not([class]) {
+    @apply text-primary hover:brightness-110;
+  }
+}
+
+@layer components {
+  /* Neo-Caribe Gradients */
+  .dominican-gradient {
+    @apply bg-gradient-neo;
+  }
+
+  .caribbean-gradient {
+    @apply bg-gradient-brand;
+  }
+  
+  .sunset-gradient {
+    @apply bg-gradient-sunset;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Loading states */
+  .loading-skeleton {
+    @apply animate-pulse bg-muted/50 rounded-[12px];
+  }
+
+  /* Neo-Caribe Buttons */
+  .btn-dominican {
+    @apply bg-gradient-neo text-primary-foreground shadow-neo hover:shadow-neo-hover hover:brightness-110 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 font-bold tracking-wide;
+  }
+
+  /* Neo-Caribe Cards - The "Pop" Factor */
+  .card-elevated {
+    @apply shadow-neo bg-card border border-border/50 rounded-2xl;
+  }
+
+  .card-interactive {
+    @apply transition-all duration-300 ease-out 
+           hover:shadow-neo-hover hover:-translate-y-1.5 hover:border-primary/30
+           bg-card/95 backdrop-blur-sm border border-transparent;
+  }
+
+  /* Corner glow effect - Neo Turquoise */
+  .card-corner-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .card-corner-glow::before,
+  .card-corner-glow::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Top-left glow */
+  .card-corner-glow::before {
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(69, 233, 205, 0.4) 0%, transparent 70%);
+  }
+
+  /* Bottom-right glow */
+  .card-corner-glow::after {
+    bottom: -100px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.35) 0%, transparent 70%);
+  }
+
+  /* Show glow on hover */
+  .card-corner-glow:hover::before,
+  .card-corner-glow:hover::after {
+    opacity: 1;
+  }
+  
+  /* Always show in dark mode for ambience */
+  .dark .card-corner-glow::before,
+  .dark .card-corner-glow::after {
+    opacity: 0.3;
+  }
+
+  .dark .card-corner-glow:hover::before,
+  .dark .card-corner-glow:hover::after {
+    opacity: 0.6;
+  }
+
+
+  /* Featured variant - Animated glow */
+  .card-corner-glow-featured::before,
+  .card-corner-glow-featured::after {
+    opacity: 0.5;
+  }
+
+  .card-corner-glow-featured:hover::before,
+  .card-corner-glow-featured:hover::after {
+    opacity: 0.8;
+  }
+
+  @keyframes corner-glow-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Apply subtle pulse animation to featured cards in dark mode */
+  .dark .card-corner-glow-featured::before,
+  .dark .card-corner-glow-featured::after {
+    animation: corner-glow-pulse 4s ease-in-out infinite;
+  }
+
+  /* Dominican Earth glass effect */
+  .glass {
+    @apply bg-white/70 dark:bg-[rgba(4,19,16,0.85)] backdrop-blur-xl border border-border/40 shadow-sm rounded-[10px];
+  }
+
+  .floating-nav {
+    @apply glass shadow-md hover:shadow-lg transition-all duration-300;
+  }
+
+  /* Dominican Earth segmented control */
+  .segmented {
+    @apply inline-flex items-center rounded-full border border-border bg-muted/40 p-1 gap-1;
+  }
+
+  .segmented > .segment {
+    @apply rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300;
+  }
+
+  .segment-active {
+    @apply bg-primary text-primary-foreground shadow-sm;
+  }
+
+  /* Property cards - Dominican Earth style */
+  .property-card {
+    @apply card-interactive bg-card border border-border rounded-[10px] overflow-hidden;
+  }
+
+  .property-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm;
+  }
+
+  .property-badge-sale {
+    @apply bg-primary/15 text-primary border border-primary/20;
+  }
+
+  .property-badge-rent {
+    @apply bg-coral/15 text-coral border border-coral/20;
+  }
+
+  .property-badge-featured {
+    @apply bg-gold/15 text-gold border border-gold/20;
+  }
+
+  /* Dominican Earth input styles */
+  .input-lineage {
+    @apply h-11 rounded-[10px] border border-border bg-transparent px-4 text-base text-foreground placeholder:text-muted-foreground transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+
+  /* Dominican Earth modal/dialog */
+  .dialog-lineage {
+    @apply rounded-[10px] bg-card border border-border shadow-2xl shadow-black/25 backdrop-blur-xl;
+  }
+
+  /* Dominican Earth drawer */
+  .drawer-lineage {
+    @apply bg-secondary-600 rounded-xl border border-border min-w-[360px];
+  }
+
+  /* Dominican Earth switch/toggle */
+  .switch-lineage {
+    @apply w-10 h-[22px] rounded-[18px] border-2 border-muted transition-all duration-300;
+  }
+
+  .switch-lineage[data-state="checked"] {
+    @apply bg-primary border-primary;
+  }
+
+  /* Dominican Earth snackbar */
+  .snackbar-lineage {
+    @apply rounded-[10px] bg-card border border-border shadow-lg;
+  }
+
+  /* Map styles */
+  .mapbox-ctrl-bottom-left,
+  .mapbox-ctrl-bottom-right {
+    @apply !text-foreground;
+  }
+
+  .mapboxgl-popup {
+    @apply !font-sans;
+  }
+
+  .mapboxgl-popup-content {
+    @apply !bg-card !text-card-foreground !border !border-border !shadow-lg !rounded-lg;
+  }
+
+  .mapboxgl-popup-close-button {
+    @apply !text-muted-foreground hover:!text-foreground;
+  }
+
+  /* Form enhancements */
+  .form-floating-label {
+    @apply relative;
+  }
+
+  .form-floating-label input:focus ~ label,
+  .form-floating-label input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-3 scale-75 text-primary;
+  }
+
+  .form-floating-label label {
+    @apply absolute left-3 top-3 text-muted-foreground transition-all duration-200 origin-left pointer-events-none;
+  }
+
+  /* Dominican currency formatting */
+  .currency-dop::before {
+    content: 'RD$';
+  }
+
+  .currency-usd::before {
+    content: 'US$';
+  }
+
+  /* Mortgage Calculator - Modern Input Styles */
+  .mortgage-input {
+    @apply h-12 rounded-xl border-2 border-border/50 bg-secondary/30 px-4 text-base font-mono
+           transition-all duration-300 ease-out backdrop-blur-sm;
+  }
+
+  .mortgage-input:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15), 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  .mortgage-input:hover:not(:focus) {
+    @apply border-primary/40;
+  }
+
+  .mortgage-input-readonly {
+    @apply h-12 rounded-xl border-2 border-border/30 bg-muted/20 px-4 text-base font-mono
+           backdrop-blur-sm cursor-default;
+  }
+
+  /* Result field - highlighted with warm glow */
+  .mortgage-result-field {
+    @apply h-12 rounded-xl px-4 text-base font-mono font-bold
+           border-2 border-primary bg-primary/10 text-primary
+           shadow-glow backdrop-blur-sm;
+  }
+
+  /* Icon wrapper with subtle warm background */
+  .mortgage-icon-wrapper {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg
+           flex items-center justify-center
+           bg-primary/10 text-primary transition-all duration-300;
+  }
+
+  .mortgage-icon-wrapper-muted {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg
+           flex items-center justify-center
+           bg-muted/50 text-muted-foreground transition-all duration-300;
+  }
+
+  /* Input wrapper hover effect for icon */
+  .mortgage-input-wrapper:focus-within .mortgage-icon-wrapper-muted {
+    @apply bg-primary/15 text-primary;
+  }
+
+  /* Modern Calculate Button with gradient and glow */
+  .mortgage-btn-calculate {
+    @apply w-full max-w-md h-14 rounded-2xl font-bold text-lg
+           bg-gradient-brand text-white
+           shadow-glow
+           hover:shadow-glow-lg
+           hover:scale-[1.02] active:scale-[0.98]
+           transition-all duration-300 ease-out;
+  }
+
+  .mortgage-btn-calculate:hover {
+    @apply brightness-110;
+  }
+
+  /* Exchange rate card with warm gradient */
+  .mortgage-exchange-card {
+    @apply p-4 rounded-xl border border-primary/30
+           bg-gradient-to-r from-primary/5 via-primary/10 to-ocean/5
+           backdrop-blur-sm;
+  }
+
+  /* Transfer tax card */
+  .mortgage-transfer-card {
+    @apply p-4 rounded-xl border border-amber-500/30
+           bg-gradient-to-r from-amber-500/5 via-amber-400/10 to-orange-500/5
+           backdrop-blur-sm;
+  }
+
+  /* IPI section styling */
+  .mortgage-ipi-label {
+    @apply text-xs font-bold uppercase tracking-wider text-primary;
+  }
+
+  /* ================================================
+     Property Form Styles - Matching Mortgage Calculator
+     ================================================ */
+
+  /* Card container */
+  .property-form-card {
+    @apply rounded-2xl border border-border/50 bg-card/80 backdrop-blur-sm
+           shadow-lg overflow-hidden;
+  }
+
+  /* Card header with gradient */
+  .property-form-header {
+    @apply bg-gradient-to-r from-primary/5 to-primary/10
+           border-b border-border/50 px-6 py-4;
+  }
+
+  /* Section title with icon */
+  .property-form-title {
+    @apply flex items-center gap-3;
+  }
+
+  .property-form-title-icon {
+    @apply p-2.5 rounded-xl bg-primary/10 text-primary;
+  }
+
+  .property-form-title-text {
+    @apply text-lg font-bold text-foreground;
+  }
+
+  .property-form-description {
+    @apply text-sm text-muted-foreground mt-0.5;
+  }
+
+  /* Labels */
+  .property-form-label {
+    @apply text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 block;
+  }
+
+  .property-form-required {
+    @apply text-primary font-bold;
+  }
+
+  /* Input wrapper for icon positioning */
+  .property-form-input-wrapper {
+    @apply relative;
+  }
+
+  /* Icon inside input */
+  .property-form-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg
+           flex items-center justify-center
+           bg-muted/50 text-muted-foreground transition-all duration-300 z-10;
+  }
+
+  .property-form-input-wrapper:focus-within .property-form-icon {
+    @apply bg-primary/15 text-primary;
+  }
+
+  /* Text input */
+  .property-form-input {
+    @apply h-12 w-full rounded-xl border-2 border-border/50 bg-secondary/30
+           px-4 text-base transition-all duration-300
+           backdrop-blur-sm;
+    padding-left: 4rem !important;
+  }
+
+  .property-form-input:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15),
+                0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  .property-form-input:hover:not(:focus) {
+    @apply border-primary/40;
+  }
+
+  .property-form-input::placeholder {
+    @apply text-muted-foreground/50;
+  }
+
+  /* Input without icon */
+  .property-form-input-no-icon {
+    @apply h-12 w-full rounded-xl border-2 border-border/50 bg-secondary/30
+           px-4 text-base transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .property-form-input-no-icon:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15),
+                0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  /* Select/Dropdown */
+  .property-form-select {
+    @apply h-12 w-full rounded-xl border-2 border-border/50 bg-secondary/30
+           px-4 text-base transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .property-form-select:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15),
+                0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  /* Textarea */
+  .property-form-textarea {
+    @apply w-full rounded-xl border-2 border-border/50 bg-secondary/30
+           p-4 text-base transition-all duration-300 backdrop-blur-sm
+           min-h-[120px] resize-y;
+  }
+
+  .property-form-textarea:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15),
+                0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  /* Checkbox */
+  .property-form-checkbox {
+    @apply w-5 h-5 rounded-md border-2 border-border/50
+           bg-secondary/30 transition-all duration-200
+           data-[state=checked]:bg-primary data-[state=checked]:border-primary;
+  }
+
+  /* Error state */
+  .property-form-error {
+    @apply !border-red-500/70;
+  }
+
+  .property-form-error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15),
+                0 0 20px rgba(239, 68, 68, 0.2) !important;
+  }
+
+  /* Helper text */
+  .property-form-helper {
+    @apply text-xs text-muted-foreground mt-1.5 flex items-center gap-1;
+  }
+
+  .property-form-error-text {
+    @apply text-xs text-red-500 mt-1.5;
+  }
+
+  /* Primary button - gradient with glow */
+  .property-form-btn-primary {
+    @apply h-12 px-8 rounded-xl font-bold text-base
+           bg-gradient-brand text-white
+           shadow-glow
+           transition-all duration-300;
+  }
+
+  .property-form-btn-primary:hover:not(:disabled) {
+    @apply shadow-glow-lg scale-[1.02] brightness-110;
+  }
+
+  .property-form-btn-primary:disabled {
+    @apply opacity-70 cursor-not-allowed;
+  }
+
+  /* Secondary/Cancel button */
+  .property-form-btn-secondary {
+    @apply h-12 px-8 rounded-xl font-semibold text-base
+           border-2 border-border bg-secondary/50
+           text-foreground hover:bg-secondary hover:border-primary/30
+           transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  /* Enhanced hover states */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-0.5 shadow-warm-md;
+  }
+
+  /* Animated gradient backgrounds */
+  .bg-gradient-animated {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  /* Focus ring with brand color */
+  .focus-brand:focus-visible {
+    @apply ring-2 ring-primary/50 ring-offset-2 ring-offset-background outline-none;
+  }
+
+  /* Smooth image loading */
+  .img-loading {
+    @apply bg-muted animate-pulse;
+  }
+
+  .img-loaded {
+    @apply animate-scale-in;
+  }
+
+  /* Screen reader only content */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Force hardware acceleration for smooth animations */
+  .gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Image optimization utilities */
+  .image-fade-in {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .image-fade-in.loaded {
+    opacity: 1;
+  }
+
+  /* Dominican phone number formatting */
+  .phone-dominican {
+    @apply font-mono tracking-wide;
+  }
+
+  /* Cedula formatting */
+  .cedula-dominican {
+    @apply font-mono tracking-wider;
+  }
+
+  /* Noise/grain texture overlay */
+  .texture-grain {
+    position: relative;
+  }
+
+  .texture-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Soft vignette effect */
+  .vignette {
+    position: relative;
+  }
+
+  .vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.15) 100%);
+  }
+
+  /* Decorative diagonal lines */
+  .pattern-lines {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      hsl(var(--primary) / 0.03) 10px,
+      hsl(var(--primary) / 0.03) 11px
+    );
+  }
+
+  /* Dot grid pattern */
+  .pattern-dots {
+    background-image: radial-gradient(
+      hsl(var(--primary) / 0.1) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  * {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 0%;
+    --ring: 0 0% 0%;
+  }
+
+  .dark {
+    --border: 0 0% 100%;
+    --ring: 0 0% 100%;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-caribbean {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(14, 165, 233, 0);
+  }
+}
+
+/* Utility animations */
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s ease-out forwards;
+}
+
+.animate-pulse-caribbean {
+  animation: pulse-caribbean 2s infinite;
+}
