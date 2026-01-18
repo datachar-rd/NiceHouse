@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -13,8 +15,10 @@ class GoogleAuthService {
   final Dio _dio;
 
   GoogleAuthService({Dio? dio}) : _dio = dio ?? Dio() {
+    // On Android, clientId must be null - it uses SHA-1 fingerprint from Google Cloud Console
+    // On iOS, we need to explicitly provide the iOS client ID
     _googleSignIn = GoogleSignIn(
-      clientId: GoogleConfig.iosClientId,
+      clientId: Platform.isIOS ? GoogleConfig.iosClientId : null,
       serverClientId: GoogleConfig.webClientId,
       scopes: GoogleConfig.scopes,
     );
@@ -75,6 +79,7 @@ class GoogleAuthService {
       final response = await _dio.post(
         endpoint,
         data: {
+          'id_token': googleUser.idToken,
           'email': googleUser.email,
           'google_id': googleUser.id,
           'name': googleUser.displayName,

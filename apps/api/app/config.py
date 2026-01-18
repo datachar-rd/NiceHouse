@@ -126,8 +126,8 @@ class SecuritySettings(BaseSettings):
 
     # Google OAuth
     google_web_client_id: str = Field(
-        default="YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com",
-        description="Google OAuth Web Client ID for token verification",
+        default="411267313395-q8plspuh92lk6vf4ciemlrkchlopdjk3.apps.googleusercontent.com",
+        description="Google OAuth Web Client ID for token verification (Firebase project rentem-7c970)",
     )
 
 

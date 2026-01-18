@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/utils/app_logger.dart';
 import '../../data/models/auth_response_model.dart';
 import '../../data/services/google_auth_service.dart';
@@ -114,9 +115,12 @@ class GoogleAuthNotifier extends StateNotifier<AuthStateData> {
 
       if (accessToken != null) {
         // Token exists, consider user authenticated
+        // CRITICAL: Sync with AppConfig so ApiService can access the token
+        AppConfig.authToken = accessToken;
+
         // TODO: Validate token expiration
         state = state.copyWith(state: AuthState.authenticated);
-        AppLogger.info('User session restored from local storage');
+        AppLogger.info('User session restored from local storage and synced with AppConfig');
       } else {
         state = AuthStateData(state: AuthState.unauthenticated);
         AppLogger.info('No saved session found');
@@ -155,11 +159,15 @@ class GoogleAuthNotifier extends StateNotifier<AuthStateData> {
   Future<void> _saveTokens(AuthResponse authResponse) async {
     // Production API returns a single JWT token
     await _prefs.setString(_accessTokenKey, authResponse.token);
+
+    // CRITICAL: Sync with AppConfig so ApiService can access the token
+    AppConfig.authToken = authResponse.token;
+
     // Store user data for offline access
     await _prefs.setString('user_id', authResponse.id);
     await _prefs.setString('user_email', authResponse.email);
     await _prefs.setString('user_role', authResponse.role);
-    AppLogger.info('Authentication data saved to local storage');
+    AppLogger.info('Authentication data saved to local storage and AppConfig');
   }
 
   /// Clear tokens from local storage
@@ -170,7 +178,11 @@ class GoogleAuthNotifier extends StateNotifier<AuthStateData> {
     await _prefs.remove('user_id');
     await _prefs.remove('user_email');
     await _prefs.remove('user_role');
-    AppLogger.info('Authentication data cleared from local storage');
+
+    // CRITICAL: Also clear AppConfig to sync state
+    await AppConfig.clearUserData();
+
+    AppLogger.info('Authentication data cleared from local storage and AppConfig');
   }
 }
 

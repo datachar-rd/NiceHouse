@@ -5,11 +5,13 @@
 class GoogleConfig {
   /// iOS Client ID from Google Cloud Console
   /// Format: YOUR_IOS_CLIENT_ID.apps.googleusercontent.com
-  static const String iosClientId = 'YOUR_GOOGLE_IOS_CLIENT_ID.apps.googleusercontent.com';
+  /// Note: iOS client needs to be added in Firebase Console when configuring iOS app
+  static const String iosClientId = '';
 
   /// Web Client ID from Google Cloud Console (for server-side verification)
   /// Format: YOUR_WEB_CLIENT_ID.apps.googleusercontent.com
-  static const String webClientId = 'YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com';
+  /// From Firebase project rentem-7c970
+  static const String webClientId = '411267313395-q8plspuh92lk6vf4ciemlrkchlopdjk3.apps.googleusercontent.com';
 
   /// OAuth scopes to request
   static const List<String> scopes = [
